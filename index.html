@@ -9,7 +9,90 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
+
+<section class="landing-page" id="landing-page">
+  <header class="landing-header">
+    <a class="landing-brand" href="#" aria-label="Warkop Swasana">
+      <span class="brand-kicker">WARUNG KOPI</span>
+      <span class="brand-name">Swasana</span>
+    </a>
+    <nav class="landing-nav" aria-label="Navigasi utama">
+      <a href="#cerita">Tentang</a>
+      <a href="#unggulan">Menu Unggulan</a>
+      <button class="landing-nav-cta" id="start-order-top" type="button">Mulai Pesan</button>
+    </nav>
+  </header>
+
+  <main class="landing-hero">
+    <div class="landing-copy">
+      <span class="landing-eyebrow"><span></span> TEMPAT SANTAI, RASA YANG BERARTI</span>
+      <h1>Temukan<br><em>Suasana</em> di<br>Setiap Sajian.</h1>
+      <p>Nikmati pilihan makanan dan minuman favorit dengan suasana hangat ala Warkop Swasana. Pilih menu kesukaanmu dan pesan dengan mudah.</p>
+      <div class="landing-actions">
+        <button class="landing-primary" id="start-order" type="button">PESAN SEKARANG <span>→</span></button>
+        <a class="landing-secondary" href="#unggulan">Lihat menu unggulan</a>
+      </div>
+      <div class="landing-note">
+        <span class="note-line"></span>
+        <span>Teman terbaik untuk jeda dan cerita.</span>
+      </div>
+    </div>
+
+    <div class="landing-visual" aria-label="Suasana Warkop Swasana">
+      <div class="visual-stamp">HANGAT<br>BERSAMA</div>
+      <div class="visual-main-photo">
+        <img src="img/magelangan.jpg" alt="Nasi Magelangan Warkop Swasana"
+             onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')">
+        <span class="photo-fallback-label">Menu Favorit<br>Warkop Swasana</span>
+      </div>
+      <div class="visual-small-photo">
+        <img src="img/mie nyemek.jpg" alt="Mie Nyemek Warkop Swasana"
+             onerror="this.style.display='none';this.parentElement.classList.add('photo-fallback')">
+        <span class="photo-fallback-label">Dibuat dengan<br>rasa istimewa</span>
+      </div>
+      <div class="visual-caption"><span>01 / PILIHAN WARKOP</span><b>Enak, dekat, dan bersahabat.</b></div>
+    </div>
+  </main>
+
+  <section class="about-section" id="cerita">
+    <div class="section-heading">
+      <span class="section-kicker">CERITA KAMI</span>
+      <h2>Tentang <em>Warkop Swasana</em></h2>
+      <p>Tempat sederhana untuk menikmati hidangan, melepas penat, dan menghabiskan waktu bersama.</p>
+    </div>
+
+    <div class="about-content">
+      <div class="about-mark" aria-label="Warung Kopi Swasana">
+        <span class="about-logo-kicker">WARUNG KOPI</span>
+        <span class="about-logo-name">Swasana</span>
+      </div>
+
+      <div class="about-copy">
+        <h3>Lebih dari sekadar tempat makan dan minum.</h3>
+        <p>Warkop Swasana hadir sebagai tempat santai dengan pilihan makanan dan minuman yang cocok dinikmati kapan saja. Kami ingin setiap pengunjung merasa nyaman, baik saat datang untuk mengisi perut, mengerjakan tugas, berkumpul bersama teman, maupun sekadar menikmati waktu sendiri.</p>
+        <p>Dengan suasana yang hangat, menu yang beragam, dan harga yang bersahabat, Warkop Swasana berharap bisa menjadi bagian dari cerita sederhana di setiap harimu.</p>
+        <strong>Warkop Swasana, tempat sederhana untuk menciptakan suasana istimewa.</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section" id="unggulan">
+    <div class="section-heading featured-heading">
+      <span class="section-kicker">PILIHAN FAVORIT</span>
+      <h2>Menu <em>Unggulan</em></h2>
+      <p>Beberapa pilihan menu favorit Warkop Swasana yang bisa kamu nikmati.</p>
+    </div>
+    <div id="featured-grid" class="featured-groups" aria-live="polite"></div>
+  </section>
+
+  <footer class="landing-footer">
+    <span>WARKOP SWASANA</span>
+    <span>MAKAN • MINUM • BERSANTAI</span>
+    <span>@warkopswasana</span>
+  </footer>
+</section>
+
+<div class="app" id="ordering-app" hidden>
   <main>
     <header>
       <div class="logo"><small>Warung Kopi</small><b>Swasana</b></div>
@@ -17,46 +100,65 @@
       <button id="setq" class="ghost">Atur QRIS</button>
       <button id="hist" class="ghost">Riwayat hari ini</button>
     </header>
+
     <nav id="tabs" aria-label="Kategori menu"></nav>
     <h1 id="ttl"></h1>
     <section id="grid"></section>
-    <footer class="bar"><span>PESAN SEKARANG!</span><p>Sosial Media Official : warkopswasana</p><em id="ver"></em></footer>
+
+    <footer class="bar">
+      <span>PESAN SEKARANG!</span>
+      <p>Sosial Media Official : warkopswasana</p>
+      <em id="ver"></em>
+    </footer>
   </main>
 
   <aside id="cart">
-    <div class="ah"><h2>Pesanan</h2><button id="cls" class="ghost">Tutup</button></div>
+    <div class="ah">
+      <h2>Pesanan</h2>
+      <button id="cls" class="ghost">Tutup</button>
+    </div>
+
     <div class="seg" id="type">
       <button class="on" data-t="Makan di sini">Makan di sini</button>
       <button data-t="Bawa pulang">Bawa pulang</button>
     </div>
+
     <input id="who" placeholder="Nama / No. meja" maxlength="30">
     <ul id="lines"></ul>
+
     <div class="sum">
       <label>Diskon (Rp)<input id="disc" type="number" min="0" step="500" placeholder="0"></label>
       <div><span>Subtotal</span><b id="sub">Rp 0</b></div>
       <div class="tot"><span>Total</span><b id="tot">Rp 0</b></div>
     </div>
+
     <div class="seg" id="pm">
       <button class="on" data-m="Tunai">Tunai</button>
       <button data-m="QRIS">QRIS</button>
       <button data-m="Transfer">Transfer</button>
     </div>
+
     <div id="cashbox">
       <input id="cash" type="number" min="0" placeholder="Uang diterima">
       <div class="qk">
-        <button data-a="0">Uang pas</button><button data-a="20000">20K</button>
-        <button data-a="50000">50K</button><button data-a="100000">100K</button>
+        <button data-a="0">Uang pas</button>
+        <button data-a="20000">20K</button>
+        <button data-a="50000">50K</button>
+        <button data-a="100000">100K</button>
       </div>
       <div class="chg"><span>Kembalian</span><b id="chg">Rp 0</b></div>
     </div>
+
     <div class="acts">
       <button id="rst" class="ghost">Kosongkan</button>
       <button id="pay" class="go" disabled>Bayar</button>
     </div>
   </aside>
 </div>
+
 <button id="mob"><span id="mc">0 item</span><b id="mt">Rp 0</b></button>
 <dialog id="dlg"></dialog>
+
 <script src="script.js"></script>
 </body>
 </html>
