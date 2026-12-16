@@ -110,53 +110,53 @@ const foto = x =>
 
 function getImgName(name) {
   const map = {
-    'Nasi Magelangan': 'magelangan.jpeg',
-    'Nasi Karage Sambel Matah': 'nasi karage sambal matah.jpeg',
-    'Nasi Karage Teriyaki': 'nasi karage teriyaki.jpeg',
-    'Mie Nyemek': 'mie nyemek.jpeg',
-    'Mie Goreng Swasana': 'mie nyemek.jpeg',
-    'Indomie Goreng': 'indomie goreng.jpeg',
-    'Indomie Kuah': 'indomie kuah.jpeg',
-    'Kentang Goreng': 'kentang goreng.jpeg',
-    'Mix Platter': 'mix platter.jpeg',
-    'Dimsum': 'dimsum.jpeg',
-    'Singkong Keju': 'singkong keju.jpeg',
-    'Cireng Bumbu Rujak': 'cireng bumbu rujak.jpeg',
-    'Otak-Otak Goreng': 'otak otak goreng.jpeg',
-    'Tahu Bakso': 'tahu bakso.jpeg',
-    'Pancong Lumer': 'pancong lumer.jpeg',
-    'Roti Bakar': 'roti bakar.jpeg',
-    'Pisang Bakar': 'pisang bakar.jpeg',
-    'Es Lemon Tea': 'lemon tea.jpeg',
-    'Es Lychee Tea': 'lemon tea.jpeg',
-    'Kuku Bima': 'kuku bima.jpeg',
-    'GoodDay': 'Good day.jpeg',
-    'Es Americano': 'Americano.jpeg',
-    'Es Luwak': 'Es Luwak.jpeg',
-    'Es Torabika': 'Es Torabika.jpeg',
-    'Milo': 'Es Milo.jpeg',
-    'Chocolatos': 'Es Chocolatos.jpeg',
-    'Jeruk Peras': 'Jeruk Peras.jpeg',
-    'Susu Kental Manis': 'Susu Kental Manis.jpeg',
-    'Es Poci': 'Es Poci.jpeg',
-    'Nutrisari': 'Nutrisari.jpeg',
-    'Susu Jahe': 'susu jahe.jpeg',
-    'Air Mineral': 'Air Mineral.jpeg'
+    'Nasi Magelangan': 'magelangan.jpg',
+    'Nasi Karage Sambel Matah': 'nasi karage sambal matah.jpg',
+    'Nasi Karage Teriyaki': 'nasi karage teriyaki.jpg',
+    'Mie Nyemek': 'mie nyemek.jpg',
+    'Mie Goreng Swasana': 'mie nyemek.jpg',
+    'Indomie Goreng': 'indomie goreng.jpg',
+    'Indomie Kuah': 'indomie kuah.jpg',
+    'Kentang Goreng': 'kentang goreng.jpg',
+    'Mix Platter': 'mix platter.jpg',
+    'Dimsum': 'dimsum.jpg',
+    'Singkong Keju': 'singkong keju.jpg',
+    'Cireng Bumbu Rujak': 'cireng bumbu rujak.jpg',
+    'Otak-Otak Goreng': 'otak otak goreng.jpg',
+    'Tahu Bakso': 'tahu bakso.jpg',
+    'Pancong Lumer': 'pancong lumer.jpg',
+    'Roti Bakar': 'roti bakar.jpg',
+    'Pisang Bakar': 'pisang bakar.jpg',
+    'Es Lemon Tea': 'lemon tea.jpg',
+    'Es Lychee Tea': 'lemon tea.jpg',
+    'Kuku Bima': 'kuku bima.jpg',
+    'GoodDay': 'Good day.jpg',
+    'Es Americano': 'Americano.jpg',
+    'Es Luwak': 'Es Luwak.jpg',
+    'Es Torabika': 'Es Torabika.jpg',
+    'Milo': 'Es Milo.jpg',
+    'Chocolatos': 'Es Chocolatos.jpg',
+    'Jeruk Peras': 'Jeruk Peras.jpg',
+    'Susu Kental Manis': 'Susu Kental Manis.jpg',
+    'Es Poci': 'Es Poci.jpg',
+    'Nutrisari': 'Nutrisari.jpg',
+    'Susu Jahe': 'susu jahe.jpg',
+    'Air Mineral': 'Air Mineral.jpg'
   };
 
-  return map[name] || `${name.toLowerCase()}.jpeg`;
+  return map[name] || `${name.toLowerCase()}.jpg`;
 }
 
 function fb(im, sName, c, e) {
   if (!im.dataset.t) {
     im.dataset.t = 1;
-    im.src = `img/${sName}.jpeg`;
+    im.src = `img/${sName}.jpg`;
   } else if (im.dataset.t == 1) {
     im.dataset.t = 2;
-    im.src = 'img/cireng.jpeg';
+    im.src = 'img/cireng.jpg';
   } else if (im.dataset.t == 2) {
     im.dataset.t = 3;
-    im.src = 'img/nasgor2.jpeg';
+    im.src = 'img/nasgor2.jpg';
   } else {
     im.replaceWith(
       Object.assign(document.createElement('span'), {
@@ -500,10 +500,10 @@ $('#cls').onclick = () => $('#cart').classList.remove('open');
 function renderQrisImg(imgEl) {
   if (!imgEl.dataset.step) {
     imgEl.dataset.step = "1";
-    imgEl.src = "img/qris.jpeg";
+    imgEl.src = "img/qris.jpg";
   } else if (imgEl.dataset.step == "1") {
     imgEl.dataset.step = "2";
-    imgEl.src = "img/Qris.jpeg";
+    imgEl.src = "img/Qris.jpg";
   } else if (imgEl.dataset.step == "2") {
     imgEl.dataset.step = "3";
     imgEl.src = "img/qris.png";
@@ -514,7 +514,7 @@ function renderQrisImg(imgEl) {
     imgEl.parentElement.innerHTML = `
       <p class="qn">
         File foto QRIS tidak ditemukan di folder img/
-        <br>(Pastikan terdapat file img/qris.jpeg)
+        <br>(Pastikan terdapat file img/qris.jpg)
       </p>
     `;
   }
@@ -527,13 +527,13 @@ $('#setq').onclick = () => {
 
     <div id="qr">
       <img
-        src="img/qris.jpeg"
+        src="img/qris.jpg"
         alt="Kode QRIS"
         onerror="renderQrisImg(this)" />
     </div>
 
     <p class="qn">
-      Foto QRIS resmi toko di folder <code>img/qris.jpeg</code>
+      Foto QRIS resmi toko di folder <code>img/qris.jpg</code>
     </p>
 
     <div class="actions">
@@ -646,7 +646,7 @@ function qris() {
 
     <div id="qr">
       <img
-        src="img/qris.jpeg"
+        src="img/qris.jpg"
         alt="Scan QRIS"
         onerror="renderQrisImg(this)" />
     </div>
