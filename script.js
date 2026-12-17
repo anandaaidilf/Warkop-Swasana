@@ -53,12 +53,9 @@ const nf = n => n.toLocaleString('id-ID');
 const kk = n => n / 1000 + 'K';
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const dlg = $('#dlg');
 
-let cat = 'Semua';
-let type = 'Makan di sini';
-let method = 'Tunai';
-let cart = {};
+const dlg = $('#dlg');
+let cat = 'Semua', type = 'Makan di sini', method = 'Tunai', cart = {};
 
 const items = [];
 
@@ -86,9 +83,7 @@ for (const c in D) {
 $('#ver').textContent = 'Kasir v3 · ' + items.length + ' menu';
 
 /* ===== FOTO MENU ===== */
-const foto = x =>
-  `<img class="ph" src="img/${getImgName(x.n)}" alt="" loading="lazy"
-  onerror="fb(this,'${slug(x.n)}','${slug(x.c)}','${E[x.c]}')">`;
+const foto = x => `<img class="ph" src="img/${getImgName(x.n)}" alt="" loading="lazy" onerror="fb(this,'${slug(x.n)}','${slug(x.c)}','${E[x.c]}')">`;
 
 function getImgName(name) {
   const map = {
@@ -140,12 +135,10 @@ function fb(im, sName, c, e) {
     im.dataset.t = 3;
     im.src = `img/nasgor2.jpg`;
   } else {
-    im.replaceWith(
-      Object.assign(document.createElement('span'), {
-        className: 'ph',
-        textContent: e
-      })
-    );
+    im.replaceWith(Object.assign(document.createElement('span'), {
+      className: 'ph',
+      textContent: e
+    }));
   }
 }
 
@@ -198,22 +191,18 @@ function renderFeaturedMenus() {
         : rp(item.p);
 
       return `<article class="featured-card">
-        <img class="featured-card-photo" src="img/${getImgName(item.n)}"
-          alt="${label}" loading="lazy" onerror="this.style.display='none'">
+        <img class="featured-card-photo" src="img/${getImgName(item.n)}" alt="${label}" loading="lazy" onerror="this.style.display='none'">
         <div class="featured-card-body">
           <span class="featured-card-category">${group.category}</span>
           <h3>${label}</h3>
           <span class="featured-card-price">${price}</span>
-          <button type="button" data-featured-name="${item.n}"
-            data-featured-cat="${item.c}">Lihat di kasir</button>
+          <button type="button" data-featured-name="${item.n}" data-featured-cat="${item.c}">Lihat di kasir</button>
         </div>
       </article>`;
     }).join('');
 
     return `<section class="featured-group">
-      <h3 class="featured-group-title">
-        <span>${group.icon}</span>${group.category}
-      </h3>
+      <h3 class="featured-group-title"><span>${group.icon}</span>${group.category}</h3>
       <div class="featured-grid">${cards}</div>
     </section>`;
   }).join('');
@@ -221,33 +210,19 @@ function renderFeaturedMenus() {
 
 /* ===== TAMPILAN MENU & TAB ===== */
 function tabs() {
-  $('#tabs').innerHTML = ['Semua', ...Object.keys(D)]
-    .map(c => `<button data-c="${c}" class="${c == cat ? 'on' : ''}">${c}</button>`)
-    .join('');
+  $('#tabs').innerHTML = ['Semua', ...Object.keys(D)].map(c =>
+    `<button data-c="${c}" class="${c == cat ? 'on' : ''}">${c}</button>`
+  ).join('');
 }
 
 function cardHtml(x) {
-  const top = `<div class="top">
-    ${foto(x)}
-    <div>
-      <h3>${x.n}</h3>
-      ${x.d ? `<p>${x.d}</p>` : ''}
-    </div>
-  </div>`;
+  const top = `<div class="top">${foto(x)}<div><h3>${x.n}</h3>${x.d ? `<p>${x.d}</p>` : ''}</div></div>`;
 
   return x.v
-    ? `<article class="card">
-        ${top}
-        <div class="pv">
-          ${x.v.map(([l, p], j) =>
-            `<button data-i="${x.i}" data-j="${j}">${l}${kk(p)}</button>`
-          ).join('')}
-        </div>
-      </article>`
-    : `<article class="card" data-i="${x.i}">
-        ${top}
-        <span class="pr">${kk(x.p)}</span>
-      </article>`;
+    ? `<article class="card">${top}<div class="pv">${x.v.map(([l, p], j) =>
+        `<button data-i="${x.i}" data-j="${j}">${l}${kk(p)}</button>`
+      ).join('')}</div></article>`
+    : `<article class="card" data-i="${x.i}">${top}<span class="pr">${kk(x.p)}</span></article>`;
 }
 
 function grid() {
@@ -263,8 +238,7 @@ function grid() {
   $('#ttl').textContent = cat == 'Semua' ? 'Semua Menu' : cat;
 
   if (!list.length) {
-    $('#grid').innerHTML =
-      '<p class="empty">Menu tidak ditemukan. Coba kata kunci lain.</p>';
+    $('#grid').innerHTML = '<p class="empty">Menu tidak ditemukan. Coba kata kunci lain.</p>';
     return;
   }
 
@@ -276,15 +250,12 @@ function grid() {
       if (!cItems.length) return '';
 
       return `<div class="cat-sec">
-        <div class="cat-title">
-          <span>${E[c] || ''}</span><b>${c}</b>
-        </div>
+        <div class="cat-title"><span>${E[c] || ''}</span><b>${c}</b></div>
         <div class="cat-grid">${cItems.map(cardHtml).join('')}</div>
       </div>`;
     }).join('');
   } else {
-    $('#grid').innerHTML =
-      `<div class="cat-grid">${list.map(cardHtml).join('')}</div>`;
+    $('#grid').innerHTML = `<div class="cat-grid">${list.map(cardHtml).join('')}</div>`;
   }
 }
 
@@ -307,43 +278,24 @@ $('#grid').onclick = e => {
   const b = e.target.closest('[data-i]');
   if (!b) return;
 
-  const x = items[b.dataset.i];
-  const j = b.dataset.j;
+  const x = items[b.dataset.i], j = b.dataset.j;
 
   j != null
-    ? add(
-        b.dataset.i + '-' + j,
-        `${x.n} (${x.v[j][0]})`,
-        x.v[j][1]
-      )
+    ? add(b.dataset.i + '-' + j, `${x.n} (${x.v[j][0]})`, x.v[j][1])
     : add(b.dataset.i, x.n, x.p);
 };
 
 /* ===== KERANJANG ===== */
 function add(k, n, p) {
-  if (cart[k]) {
-    cart[k].q++;
-  } else {
-    cart[k] = {
-      n,
-      p,
-      q: 1,
-      note: ''
-    };
-  }
+  if (cart[k]) cart[k].q++;
+  else cart[k] = { n, p, q: 1, note: '' };
 
   draw();
 }
 
 function tot() {
-  const s = Object.values(cart).reduce(
-    (a, l) => a + l.p * l.q, 0
-  );
-
-  const d = Math.min(
-    Math.max(+$('#disc').value || 0, 0),
-    s
-  );
+  const s = Object.values(cart).reduce((a, l) => a + l.p * l.q, 0);
+  const d = Math.min(Math.max(+$('#disc').value || 0, 0), s);
 
   return { s, d, t: s - d };
 }
@@ -352,10 +304,7 @@ function draw() {
   const ks = Object.keys(cart);
   const { s, t } = tot();
   const cash = +$('#cash').value || 0;
-
-  const q = Object.values(cart).reduce(
-    (a, l) => a + l.q, 0
-  );
+  const q = Object.values(cart).reduce((a, l) => a + l.q, 0);
 
   $('#lines').innerHTML = ks.map(k => {
     const l = cart[k];
@@ -364,22 +313,13 @@ function draw() {
       <div class="line-info">
         <b>${esc(l.n)}</b>
         <small>${rp(l.p)}</small>
-
-        <textarea
-          class="item-note"
-          data-note="${esc(k)}"
-          rows="2"
-          maxlength="180"
-          placeholder="Catatan untuk menu ini..."
-        >${esc(l.note || '')}</textarea>
+        <textarea class="item-note" data-note="${esc(k)}" rows="2" maxlength="180" placeholder="Catatan untuk menu ini...">${esc(l.note || '')}</textarea>
       </div>
-
       <div class="qty">
         <button data-k="${esc(k)}" data-d="-1" aria-label="Kurangi">−</button>
         <span>${l.q}</span>
         <button data-k="${esc(k)}" data-d="1" aria-label="Tambah">+</button>
       </div>
-
       <strong>${rp(l.p * l.q)}</strong>
     </li>`;
   }).join('') || '<li class="empty">Belum ada pesanan. Pilih menu untuk mulai.</li>';
@@ -388,17 +328,12 @@ function draw() {
   $('#tot').textContent = rp(t);
   $('#cashbox').hidden = method != 'Tunai';
   $('#chg').textContent = rp(Math.max(cash - t, 0));
-
-  $('#pay').disabled =
-    !ks.length || (method == 'Tunai' && cash < t);
-
+  $('#pay').disabled = !ks.length || (method == 'Tunai' && cash < t);
   $('#pay').textContent = ks.length ? 'Bayar ' + rp(t) : 'Bayar';
-
   $('#mc').textContent = q + ' item';
   $('#mt').textContent = rp(t);
 }
 
-/* Simpan catatan masing-masing menu */
 $('#lines').oninput = e => {
   const field = e.target.closest('[data-note]');
   if (!field) return;
@@ -407,7 +342,6 @@ $('#lines').oninput = e => {
   if (item) item.note = field.value;
 };
 
-/* Tombol tambah dan kurangi jumlah menu */
 $('#lines').onclick = e => {
   const b = e.target.closest('[data-k]');
   if (!b) return;
@@ -416,21 +350,17 @@ $('#lines').onclick = e => {
   if (!l) return;
 
   l.q += +b.dataset.d;
-
   if (l.q < 1) delete cart[b.dataset.k];
 
   draw();
 };
 
-/* Pilihan dine-in / takeaway dan metode pembayaran */
 document.querySelectorAll('.seg').forEach(s => {
   s.onclick = e => {
     const b = e.target.closest('button');
     if (!b) return;
 
-    s.querySelectorAll('button').forEach(x =>
-      x.classList.toggle('on', x == b)
-    );
+    s.querySelectorAll('button').forEach(x => x.classList.toggle('on', x == b));
 
     if (b.dataset.t) type = b.dataset.t;
     if (b.dataset.m) method = b.dataset.m;
@@ -439,7 +369,6 @@ document.querySelectorAll('.seg').forEach(s => {
   };
 });
 
-/* Tombol nominal uang cepat */
 $('.qk').onclick = e => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -452,22 +381,18 @@ $('#disc').oninput = $('#cash').oninput = draw;
 
 function reset() {
   cart = {};
-  $('#disc').value = '';
-  $('#cash').value = '';
-  $('#who').value = '';
+  $('#disc').value = $('#cash').value = $('#who').value = '';
   draw();
 }
 
 $('#rst').onclick = () => {
-  if (!Object.keys(cart).length || confirm('Kosongkan semua pesanan?')) {
-    reset();
-  }
+  if (!Object.keys(cart).length || confirm('Kosongkan semua pesanan?')) reset();
 };
 
 $('#mob').onclick = () => $('#cart').classList.add('open');
 $('#cls').onclick = () => $('#cart').classList.remove('open');
 
-/* ===== LOGISTIK FOTO QRIS ===== */
+/* ===== LOGISTIK FOTO QRIS & POPUP ATUR QRIS ===== */
 function renderQrisImg(imgEl) {
   if (!imgEl.dataset.step) {
     imgEl.dataset.step = "1";
@@ -482,18 +407,15 @@ function renderQrisImg(imgEl) {
     imgEl.dataset.step = "4";
     imgEl.src = "img/Qris.png";
   } else {
-    imgEl.parentElement.innerHTML =
-      '<p class="qn">File foto QRIS tidak ditemukan di folder img/<br>(Pastikan terdapat file img/qris.jpg)</p>';
+    imgEl.parentElement.innerHTML = '<p class="qn">File foto QRIS tidak ditemukan di folder img/<br>(Pastikan terdapat file img/qris.jpg)</p>';
   }
 }
 
-/* Tombol Atur QRIS */
 $('#setq').onclick = () => {
   dlg.innerHTML = `
     <h2>QRIS Warung Kopi Swasana</h2>
     <div id="qr">
-      <img src="img/qris.jpg" alt="Kode QRIS"
-        onerror="renderQrisImg(this)" />
+      <img src="img/qris.jpg" alt="Kode QRIS" onerror="renderQrisImg(this)" />
     </div>
     <p class="qn">Foto QRIS resmi toko di folder <code>img/qris.jpg</code></p>
     <div class="actions">
@@ -518,10 +440,8 @@ function bunyi() {
       o.frequency.value = f;
       o.connect(g);
       g.connect(a.destination);
-
       g.gain.setValueAtTime(.25, s);
       g.gain.exponentialRampToValueAtTime(.001, s + .4);
-
       o.start(s);
       o.stop(s + .4);
     });
@@ -550,8 +470,7 @@ const save = h => {
   } catch { }
 };
 
-const isToday = x =>
-  new Date(x.t).toDateString() == new Date().toDateString();
+const isToday = x => new Date(x.t).toDateString() == new Date().toDateString();
 
 function finish() {
   const { s, d, t } = tot();
@@ -566,18 +485,11 @@ function finish() {
   ].map(x => String(x).padStart(2, '0')).join('');
 
   const tx = {
-    no: 'SW' + ymd + '-' +
-      String(h.filter(isToday).length + 1).padStart(3, '0'),
-
+    no: 'SW' + ymd + '-' + String(h.filter(isToday).length + 1).padStart(3, '0'),
     t: now.toISOString(),
     type,
     who: $('#who').value.trim(),
-
-    // Catatan setiap menu ikut disimpan dalam transaksi
-    items: Object.values(cart).map(item => ({
-      ...item
-    })),
-
+    items: Object.values(cart),
     sub: s,
     disc: d,
     total: t,
@@ -589,7 +501,6 @@ function finish() {
   h.push(tx);
   save(h);
   reset();
-
   $('#cart').classList.remove('open');
 
   return tx;
@@ -600,24 +511,16 @@ function sukses(tx) {
   struk(tx);
 }
 
-/* ===== PEMBAYARAN QRIS ===== */
 function qris() {
   const t = tot().t;
 
   dlg.innerHTML = `
     <h2>Bayar dengan QRIS</h2>
     <p class="qt" style="text-align:center">${rp(t)}</p>
-
     <div id="qr">
-      <img src="img/qris.jpg" alt="Scan QRIS"
-        onerror="renderQrisImg(this)" />
+      <img src="img/qris.jpg" alt="Scan QRIS" onerror="renderQrisImg(this)" />
     </div>
-
-    <p class="qn">
-      Minta pelanggan scan dengan e-wallet / m-banking.
-      Setelah pembayaran diterima, tekan tombol di bawah.
-    </p>
-
+    <p class="qn">Minta pelanggan scan dengan e-wallet / m-banking. Setelah pembayaran diterima, tekan tombol di bawah.</p>
     <div class="actions">
       <button id="qok">Pembayaran diterima</button>
       <button onclick="dlg.close()">Batal</button>
@@ -625,60 +528,40 @@ function qris() {
   `;
 
   $('#qok').onclick = () => sukses(finish());
-
   dlg.showModal();
 }
 
-$('#pay').onclick = () =>
-  method == 'QRIS' ? qris() : sukses(finish());
+$('#pay').onclick = () => method == 'QRIS' ? qris() : sukses(finish());
 
-/* ===== STRUK PELANGGAN ===== */
 function struk(tx) {
-  const r = (a, b, c = '') =>
-    `<div class="r ${c}"><span>${a}</span><span>${b}</span></div>`;
+  const r = (a, b, c = '') => `<div class="r ${c}"><span>${a}</span><span>${b}</span></div>`;
 
   dlg.innerHTML = `
     <div id="struk">
       <h3>Warung Kopi Swasana</h3>
-      <p class="c">IG: warkopswasana</p>
       <hr>
-
-      <p>
-        ${tx.no}<br>
-        ${new Date(tx.t).toLocaleString('id-ID')}<br>
-        ${tx.type}${tx.who ? ' · ' + esc(tx.who) : ''}
-      </p>
-
+      <p>${tx.no}<br>${new Date(tx.t).toLocaleString('id-ID')}<br>${tx.type}${tx.who ? ' · ' + esc(tx.who) : ''}</p>
       <hr>
-
       ${tx.items.map(l => `
         <div class="receipt-item">
-          ${r(
-            `${esc(l.n)}<br>${l.q} x${nf(l.p)}`,
-            nf(l.p * l.q)
-          )}
-          ${l.note
-            ? `<p class="receipt-note">Catatan: ${esc(l.note)}</p>`
-            : ''}
+          ${r(`${esc(l.n)}<br>${l.q} x${nf(l.p)}`, nf(l.p * l.q))}
+          ${l.note ? `<p class="receipt-note">Catatan: ${esc(l.note)}</p>` : ''}
         </div>
       `).join('')}
-
       <hr>
-
       ${r('Subtotal', nf(tx.sub))}
       ${tx.disc ? r('Diskon', '-' + nf(tx.disc)) : ''}
       ${r('TOTAL', nf(tx.total), 'b')}
       ${r('Bayar (' + tx.method + ')', nf(tx.paid))}
       ${r('Kembali', nf(tx.change))}
-
       <hr>
-
-      <p class="c">
-        Terima kasih sudah order!<br>
-        Dukungan kalian sangat berarti bagi kami.
-      </p>
+      <div class="receipt-footer">
+        <p class="c">Terima kasih telah berkunjung!</p>
+        <p class="c">Ikuti Instagram Kami<br><b>@warkopswasana</b></p>
+        <p class="c">Jam Operasional<br><b>09.00 – 00.00 WIB</b></p>
+        <p class="c receipt-enjoy">Selamat Menikmati!</p>
+      </div>
     </div>
-
     <div class="actions receipt-actions">
       <button id="print-customer">Cetak Struk Pelanggan</button>
       <button id="print-kitchen">Cetak Struk Dapur</button>
@@ -686,66 +569,41 @@ function struk(tx) {
     </div>
   `;
 
-  $('#print-customer').onclick = () =>
-    printReceipt('customer', tx);
-
-  $('#print-kitchen').onclick = () =>
-    printReceipt('kitchen', tx);
-
+  $('#print-customer').onclick = () => printReceipt('customer', tx);
+  $('#print-kitchen').onclick = () => printReceipt('kitchen', tx);
   $('#close-receipts').onclick = () => dlg.close();
 
   dlg.showModal();
 }
 
-/* ===== CETAK STRUK PELANGGAN DAN DAPUR ===== */
 function printReceipt(kind, tx) {
   const time = new Date(tx.t).toLocaleString('id-ID');
 
   if (kind === 'customer') {
     document.body.classList.remove('print-kitchen');
     document.body.classList.add('print-customer');
-
     window.print();
-
     document.body.classList.remove('print-customer');
     return;
   }
 
-  /* Struk dapur tanpa nomor meja dan tanpa harga */
   dlg.innerHTML = `
     <div id="kitchen-struk">
       <h3>WARUNG KOPI SWASANA</h3>
       <h2>STRUK DAPUR</h2>
       <hr>
-
-      <p>
-        <b>Pesanan: ${esc(tx.no)}</b><br>
-        Waktu: ${esc(time)}<br>
-        Jenis: ${esc(tx.type)}
-      </p>
-
+      <p><b>Pesanan: ${esc(tx.no)}</b><br>Waktu: ${esc(time)}<br>Jenis: ${esc(tx.type)}</p>
       <hr>
-
       <h4>DAFTAR PESANAN</h4>
-
       ${tx.items.map(l => `
         <section class="kitchen-item">
-          <div class="kitchen-name">
-            <b>${esc(l.n)}</b>
-            <strong>${l.q}x</strong>
-          </div>
-
-          ${l.note
-            ? `<p class="kitchen-note">Catatan: ${esc(l.note)}</p>`
-            : ''}
+          <div class="kitchen-name"><b>${esc(l.n)}</b><strong>${l.q}x</strong></div>
+          ${l.note ? `<p class="kitchen-note">Catatan: ${esc(l.note)}</p>` : ''}
         </section>
       `).join('')}
-
       <hr>
-
       <p class="kitchen-end">MOHON SEGERA DIPROSES</p>
     </div>
-
     <div class="actions receipt-actions">
       <button id="print-kitchen-now">Cetak Struk Dapur</button>
       <button id="back-receipts">Kembali</button>
@@ -754,16 +612,13 @@ function printReceipt(kind, tx) {
 
   $('#print-kitchen-now').onclick = () => {
     document.body.classList.add('print-kitchen');
-
     window.print();
-
     document.body.classList.remove('print-kitchen');
   };
 
   $('#back-receipts').onclick = () => struk(tx);
 }
 
-/* ===== RIWAYAT TRANSAKSI ===== */
 $('#hist').onclick = () => {
   const h = load().filter(isToday).reverse();
   const sum = h.reduce((a, x) => a + x.total, 0);
@@ -771,26 +626,16 @@ $('#hist').onclick = () => {
   dlg.innerHTML = `
     <h2>Riwayat hari ini</h2>
     <p>${h.length} transaksi · Omzet <b>${rp(sum)}</b></p>
-
     <ul class="hl">
       ${h.map(x => `
         <li data-n="${x.no}">
-          <span>
-            ${new Date(x.t).toLocaleTimeString('id-ID', {
-              hour: '2-digit',
-              minute: '2-digit'
-            })} ·${x.no.slice(-3)}
-          </span>
+          <span>${new Date(x.t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} ·${x.no.slice(-3)}</span>
           <span>${x.method}</span>
           <b>${rp(x.total)}</b>
         </li>
       `).join('') || '<li>Belum ada transaksi hari ini.</li>'}
     </ul>
-
-    <p style="font-size:11.5px;margin-top:8px;color:#7b6a66">
-      Klik transaksi untuk melihat / cetak ulang struk.
-    </p>
-
+    <p style="font-size:11.5px;margin-top:8px;color:#7b6a66">Klik transaksi untuk melihat / cetak ulang struk.</p>
     <div class="actions">
       <button onclick="dlg.close()">Tutup</button>
       <button id="clr">Hapus riwayat</button>
@@ -800,7 +645,6 @@ $('#hist').onclick = () => {
   dlg.querySelector('.hl').onclick = e => {
     const li = e.target.closest('[data-n]');
     const tx = li && h.find(x => x.no == li.dataset.n);
-
     if (tx) struk(tx);
   };
 
@@ -814,7 +658,7 @@ $('#hist').onclick = () => {
   dlg.showModal();
 };
 
-/* ===== JALANKAN PROGRAM ===== */
+/* ===== INISIALISASI ===== */
 tabs();
 grid();
 draw();
@@ -831,28 +675,22 @@ function bukaMenuWarkop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-document.getElementById('start-order')
-  ?.addEventListener('click', bukaMenuWarkop);
-
-document.getElementById('start-order-top')
-  ?.addEventListener('click', bukaMenuWarkop);
+document.getElementById('start-order')?.addEventListener('click', bukaMenuWarkop);
+document.getElementById('start-order-top')?.addEventListener('click', bukaMenuWarkop);
 
 /* ===== TOMBOL MENU UNGGULAN ===== */
-document.getElementById('featured-grid')
-  ?.addEventListener('click', e => {
-    const button = e.target.closest('[data-featured-name]');
-    if (!button) return;
+document.getElementById('featured-grid')?.addEventListener('click', e => {
+  const button = e.target.closest('[data-featured-name]');
+  if (!button) return;
 
-    const menuName = button.dataset.featuredName;
-    const menuCategory = button.dataset.featuredCat;
+  const menuName = button.dataset.featuredName;
+  const menuCategory = button.dataset.featuredCat;
 
-    bukaMenuWarkop();
+  bukaMenuWarkop();
+  cat = menuCategory;
+  $('#q').value = menuName;
+  tabs();
+  grid();
 
-    cat = menuCategory;
-    $('#q').value = menuName;
-
-    tabs();
-    grid();
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
