@@ -8,6 +8,7 @@
     --line: #d9d2c3;
 }
 
+/* ===== RESET & DASAR ===== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -40,11 +41,7 @@ button {
     outline-offset: 2px;
 }
 
-
-/* ==================================================
-   2. LAYOUT UTAMA
-================================================== */
-
+/* ===== LAYOUT KASIR ===== */
 .app {
     display: grid;
     grid-template-columns: 1fr 390px;
@@ -101,11 +98,7 @@ header {
     color: #fff;
 }
 
-
-/* ==================================================
-   3. NAVIGASI KATEGORI
-================================================== */
-
+/* ===== KATEGORI MENU ===== */
 #tabs {
     display: flex;
     flex-wrap: wrap;
@@ -133,11 +126,6 @@ h1 {
     text-shadow: 3px 3px 0 var(--rose);
     margin: 14px 0 20px;
 }
-
-
-/* ==================================================
-   4. DAFTAR MENU
-================================================== */
 
 .cat-sec {
     margin-bottom: 28px;
@@ -169,6 +157,7 @@ h1 {
     padding-bottom: 24px;
 }
 
+/* ===== KARTU MENU ===== */
 .card {
     position: relative;
     display: flex;
@@ -270,11 +259,7 @@ h1 {
     grid-column: 1 / -1;
 }
 
-
-/* ==================================================
-   5. BAR INFORMASI BAWAH
-================================================== */
-
+/* ===== BAR INFORMASI ===== */
 .bar {
     display: flex;
     align-items: center;
@@ -307,11 +292,7 @@ h1 {
     font-style: normal;
 }
 
-
-/* ==================================================
-   6. PANEL KERANJANG / KASIR
-================================================== */
-
+/* ===== KERANJANG ===== */
 aside {
     position: sticky;
     top: 0;
@@ -458,11 +439,7 @@ aside input:focus {
     font-size: 13px;
 }
 
-
-/* ==================================================
-   7. TOTAL PEMBAYARAN
-================================================== */
-
+/* ===== TOTAL PEMBAYARAN ===== */
 .sum {
     display: grid;
     gap: 4px;
@@ -543,11 +520,7 @@ aside input:focus {
     cursor: not-allowed;
 }
 
-
-/* ==================================================
-   8. DIALOG / MODAL
-================================================== */
-
+/* ===== DIALOG & STRUK ===== */
 dialog {
     margin: auto;
     border: 2px solid var(--red);
@@ -592,11 +565,6 @@ dialog h2 {
     opacity: .4;
 }
 
-
-/* ==================================================
-   9. STRUK PEMBAYARAN
-================================================== */
-
 #struk {
     font: 12px/1.5 "Courier New", monospace;
     color: #000;
@@ -633,11 +601,6 @@ dialog h2 {
     margin: 3px 0 6px;
     padding-left: 8px;
 }
-
-
-/* ==================================================
-   10. STRUK DAPUR
-================================================== */
 
 #kitchen-struk {
     font: 12px/1.5 "Courier New", monospace;
@@ -700,11 +663,7 @@ dialog h2 {
     margin-top: 12px;
 }
 
-
-/* ==================================================
-   11. RIWAYAT & QR CODE
-================================================== */
-
+/* ===== RIWAYAT TRANSAKSI ===== */
 .hl {
     list-style: none;
     padding: 0;
@@ -725,6 +684,7 @@ dialog h2 {
     background: var(--paper);
 }
 
+/* ===== QRIS ===== */
 #qr {
     display: grid;
     place-items: center;
@@ -758,144 +718,7 @@ dialog h2 {
     display: none;
 }
 
-
-/* ==================================================
-   12. RESPONSIVE KASIR
-================================================== */
-
-@media (max-width: 899px) {
-
-    .app {
-        display: block;
-    }
-
-    main {
-        padding: 16px 14px 0;
-    }
-
-    .bar {
-        margin: 0 -14px 64px;
-        padding: 10px 14px;
-    }
-
-    #q {
-        width: 100%;
-        order: 3;
-    }
-
-    header {
-        flex-wrap: wrap;
-    }
-
-    aside {
-        position: fixed;
-        inset: auto 0 0;
-        height: auto;
-        max-height: 90vh;
-        z-index: 5;
-        transform: translateY(105%);
-        transition: transform .25s;
-        border-radius: 22px 22px 0 0;
-        border-top: 2px solid var(--red);
-    }
-
-    aside.open {
-        transform: none;
-    }
-
-    #cls {
-        display: block;
-    }
-
-    #mob {
-        display: flex;
-        justify-content: space-between;
-        position: fixed;
-        inset: auto 12px 12px;
-        z-index: 4;
-        padding: 14px 20px;
-        border-radius: 99px;
-        background: var(--red);
-        color: #fff;
-        font-weight: 600;
-        box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
-    }
-}
-
-
-/* ==================================================
-   13. PENGATURAN ANIMASI
-================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-
-    * {
-        transition: none !important;
-    }
-}
-
-
-/* ==================================================
-   14. PENGATURAN PRINT
-================================================== */
-
-@media print {
-
-    body {
-        background: #fff !important;
-    }
-
-    body * {
-        visibility: hidden !important;
-    }
-
-    dialog {
-        position: static !important;
-        display: block !important;
-        visibility: visible !important;
-        border: 0 !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        width: 280px !important;
-        max-height: none !important;
-        overflow: visible !important;
-        background: #fff !important;
-        box-shadow: none !important;
-    }
-
-    dialog::backdrop,
-    .receipt-actions {
-        display: none !important;
-    }
-
-    #struk,
-    #struk * {
-        visibility: visible !important;
-    }
-
-    #kitchen-struk,
-    #kitchen-struk * {
-        visibility: visible !important;
-    }
-
-    body.print-customer #kitchen-struk {
-        display: none !important;
-    }
-
-    body.print-kitchen #struk {
-        display: none !important;
-    }
-
-    body.print-kitchen #kitchen-struk {
-        display: block !important;
-    }
-}
-
-
-/* ==================================================
-   15. LANDING PAGE WARKOP SWASANA
-================================================== */
-
+/* ===== LANDING PAGE ===== */
 .landing-page {
     min-height: 100vh;
     padding: 24px clamp(22px, 6vw, 92px) 18px;
@@ -908,7 +731,7 @@ dialog h2 {
     ), var(--paper);
 }
 
-.landing-page:before {
+.landing-page::before {
     content: "";
     position: absolute;
     width: 330px;
@@ -983,11 +806,7 @@ dialog h2 {
     transform: translateY(-2px);
 }
 
-
-/* ==================================================
-   16. HERO LANDING PAGE
-================================================== */
-
+/* ===== HERO ===== */
 .landing-hero {
     max-width: 1320px;
     min-height: calc(100vh - 142px);
@@ -1098,11 +917,7 @@ dialog h2 {
     background: var(--red);
 }
 
-
-/* ==================================================
-   17. VISUAL LANDING PAGE
-================================================== */
-
+/* ===== VISUAL HERO ===== */
 .landing-visual {
     height: min(570px, 65vh);
     min-height: 410px;
@@ -1203,11 +1018,7 @@ dialog h2 {
     font: 20px "Kaushan Script", cursive;
 }
 
-
-/* ==================================================
-   18. FOOTER LANDING PAGE
-================================================== */
-
+/* ===== FOOTER ===== */
 .landing-footer {
     max-width: 1320px;
     margin: 0 auto;
@@ -1220,101 +1031,11 @@ dialog h2 {
     font-size: 9px;
     letter-spacing: .16em;
     font-weight: 600;
+    align-items: center;
+    line-height: 1.8;
 }
 
-
-/* ==================================================
-   19. RESPONSIVE LANDING PAGE
-================================================== */
-
-@media (max-width: 850px) {
-
-    .landing-page {
-        padding: 20px 22px 16px;
-    }
-
-    .landing-nav {
-        gap: 16px;
-    }
-
-    .landing-nav a:not(.landing-nav-cta) {
-        display: none;
-    }
-
-    .landing-hero {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 54px 0 35px;
-    }
-
-    .landing-copy {
-        max-width: 650px;
-    }
-
-    .landing-copy h1 {
-        font-size: clamp(48px, 11vw, 76px);
-    }
-
-    .landing-visual {
-        height: 440px;
-        min-height: 0;
-        width: min(100%, 560px);
-        margin: 0 auto;
-    }
-
-    .landing-note {
-        margin-top: 36px;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .landing-brand .brand-name {
-        font-size: 30px;
-    }
-
-    .landing-nav-cta {
-        padding: 10px 15px;
-    }
-
-    .landing-hero {
-        padding-top: 42px;
-    }
-
-    .landing-copy h1 {
-        font-size: 48px;
-    }
-
-    .landing-copy > p {
-        font-size: 13px;
-    }
-
-    .landing-actions {
-        gap: 16px;
-    }
-
-    .landing-visual {
-        height: 350px;
-    }
-
-    .visual-stamp {
-        width: 82px;
-        height: 82px;
-        font-size: 10px;
-    }
-
-    .landing-footer {
-        font-size: 8px;
-        letter-spacing: .08em;
-        flex-wrap: wrap;
-    }
-}
-
-
-/* ==================================================
-   20. SECTION TENTANG & MENU UNGGULAN
-================================================== */
-
+/* ===== TENTANG KAMI ===== */
 .about-section,
 .featured-section {
     max-width: 1320px;
@@ -1356,11 +1077,6 @@ dialog h2 {
     font-size: 13px;
     line-height: 1.8;
 }
-
-
-/* ==================================================
-   21. SECTION TENTANG
-================================================== */
 
 .about-content {
     display: grid;
@@ -1419,11 +1135,7 @@ dialog h2 {
     margin-top: 18px;
 }
 
-
-/* ==================================================
-   22. SECTION MENU UNGGULAN
-================================================== */
-
+/* ===== MENU UNGGULAN ===== */
 .featured-section {
     padding-top: 56px;
     padding-bottom: 82px;
@@ -1526,20 +1238,159 @@ dialog h2 {
     background: var(--red2);
 }
 
+/* ===== VIDEO TUTORIAL ===== */
+.tutorial-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 68px 0 82px;
+    position: relative;
+    z-index: 1;
+}
 
-/* ==================================================
-   23. RESPONSIVE MENU UNGGULAN & TENTANG
-================================================== */
+.tutorial-video-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--rose);
+}
 
+.tutorial-video {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #160f0f;
+    border-radius: 14px;
+}
+
+/* ===== STRUK PELANGGAN ===== */
+#struk .receipt-footer {
+    display: grid;
+    gap: 7px;
+    margin-top: 4px;
+}
+
+#struk .receipt-enjoy {
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+/* ===== RESPONSIVE: KASIR ===== */
+@media (max-width: 899px) {
+    .app {
+        display: block;
+    }
+
+    main {
+        padding: 16px 14px 0;
+    }
+
+    .bar {
+        margin: 0 -14px 64px;
+        padding: 10px 14px;
+    }
+
+    #q {
+        width: 100%;
+        order: 3;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    aside {
+        position: fixed;
+        inset: auto 0 0;
+        height: auto;
+        max-height: 90vh;
+        z-index: 5;
+        transform: translateY(105%);
+        transition: transform .25s;
+        border-radius: 22px 22px 0 0;
+        border-top: 2px solid var(--red);
+    }
+
+    aside.open {
+        transform: none;
+    }
+
+    #cls {
+        display: block;
+    }
+
+    #mob {
+        display: flex;
+        justify-content: space-between;
+        position: fixed;
+        inset: auto 12px 12px;
+        z-index: 4;
+        padding: 14px 20px;
+        border-radius: 99px;
+        background: var(--red);
+        color: #fff;
+        font-weight: 600;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, .3);
+    }
+}
+
+/* ===== RESPONSIVE: LANDING PAGE ===== */
+@media (max-width: 850px) {
+    .landing-page {
+        padding: 20px 22px 16px;
+    }
+
+    .landing-nav {
+        gap: 16px;
+    }
+
+    .landing-nav a:not(.landing-nav-cta) {
+        display: none;
+    }
+
+    .landing-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 54px 0 35px;
+    }
+
+    .landing-copy {
+        max-width: 650px;
+    }
+
+    .landing-copy h1 {
+        font-size: clamp(48px, 11vw, 76px);
+    }
+
+    .landing-visual {
+        height: 440px;
+        min-height: 0;
+        width: min(100%, 560px);
+        margin: 0 auto;
+    }
+
+    .landing-note {
+        margin-top: 36px;
+    }
+
+    .tutorial-section {
+        padding: 50px 0 60px;
+    }
+}
+
+/* ===== RESPONSIVE: MENU ===== */
 @media (max-width: 1000px) {
-
     .featured-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 700px) {
-
     .about-section,
     .featured-section {
         padding: 52px 0;
@@ -1573,13 +1424,135 @@ dialog h2 {
     }
 }
 
-@media (max-width: 390px) {
+/* ===== RESPONSIVE: MOBILE ===== */
+@media (max-width: 600px) {
+    .tutorial-section {
+        padding: 42px 0 52px;
+    }
 
+    .tutorial-video-wrap {
+        padding: 7px;
+        border-radius: 15px;
+    }
+
+    .tutorial-video {
+        border-radius: 10px;
+    }
+
+    .landing-footer {
+        gap: 8px;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .landing-brand .brand-name {
+        font-size: 30px;
+    }
+
+    .landing-nav-cta {
+        padding: 10px 15px;
+    }
+
+    .landing-hero {
+        padding-top: 42px;
+    }
+
+    .landing-copy h1 {
+        font-size: 48px;
+    }
+
+    .landing-copy > p {
+        font-size: 13px;
+    }
+
+    .landing-actions {
+        gap: 16px;
+    }
+
+    .landing-visual {
+        height: 350px;
+    }
+
+    .visual-stamp {
+        width: 82px;
+        height: 82px;
+        font-size: 10px;
+    }
+
+    .landing-footer {
+        font-size: 8px;
+        letter-spacing: .08em;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 390px) {
     .featured-grid {
         grid-template-columns: 1fr 1fr;
     }
 
     .featured-card-photo {
         height: 112px;
+    }
+}
+
+/* ===== AKSESIBILITAS ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+/* ===== MODE CETAK ===== */
+@media print {
+    body {
+        background: #fff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    dialog {
+        position: static !important;
+        display: block !important;
+        visibility: visible !important;
+        border: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 280px !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: #fff !important;
+        box-shadow: none !important;
+    }
+
+    dialog::backdrop,
+    .receipt-actions {
+        display: none !important;
+    }
+
+    #struk,
+    #struk * {
+        visibility: visible !important;
+    }
+
+    #kitchen-struk,
+    #kitchen-struk * {
+        visibility: visible !important;
+    }
+
+    body.print-customer #kitchen-struk {
+        display: none !important;
+    }
+
+    body.print-kitchen #struk {
+        display: none !important;
+    }
+
+    body.print-kitchen #kitchen-struk {
+        display: block !important;
     }
 }
